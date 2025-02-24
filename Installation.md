@@ -38,7 +38,7 @@ In your local repo, open `config/common.ini`. Here contains commonly adjusted va
 
 #### ESP-NOW to UART Hub 
  - Hub ID's naming scheme: **H-X**, with X being an int starting from 0.
- - `rx_hub_io` and 'tx_hub_io' are to communicate with the other part of the gateway. They must not be GPIO pins associated with the USB port / UART0.
+ - `rx_hub_io` and `tx_hub_io` are to communicate with the other part of the gateway. They must not be GPIO pins associated with the USB port / UART0.
 
 #### UART to MQTT Hub 
  - Hub ID here must match that of the other hub component.
