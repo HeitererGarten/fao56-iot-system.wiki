@@ -69,6 +69,7 @@ python3 main.py
 
 ```.env
 HOST_IP=<your-mqtt-broker-ip-address>
+PORT=<your-broker-compatible-port>
 MQTT_USERNAME=<mqtt-broker-approved-usrname>
 MQTT_PASSWORD=<mqtt-broker-approved-password>
 ```
