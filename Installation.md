@@ -8,19 +8,19 @@
 
 ### Installation
 
- - Install PlatformIO extension for VSCode: [Install](https://platformio.org/install/ide?install=vscode) 
+ - Install PlatformIO extension for VS Code: [Install](https://platformio.org/install/ide?install=vscode) 
  - Clone the project into to a local repo: [Tutorial](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
  - Make sure you have the PlatformIO extension in the sidebar. Click on it.
 
 ![image](https://github.com/user-attachments/assets/5f820251-913d-4a1e-ac2c-63a105f551a0)
  
- - Choose **Projects & Configuration** -> **Add existing**
+ - Choose **Projects & Configuration** → **Add existing**
 
 ![image](https://github.com/user-attachments/assets/9e4c7fb9-3ccc-498f-b95f-266d46be0364)
 
  - Locate and choose the directory you have just cloned. 
  - Close the PIO Home GUI tab and reopen it. You should now see your newly created project. Click on **Open** and libraries should be automatically installed. 
- - Compiling and Uploading firmware can be done through PlatformIO's sidebar extension, VSC's button in the top-right corner, hotkeys or CLI. 
+ - Compiling and uploading firmwares can be done through PlatformIO's sidebar extension, VSC's button in the top-right corner, hotkeys, or CLI. 
  - Optionally, install the official Serial monitor to help with debugging: [Install](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-serial-monitor)
 
 
@@ -30,14 +30,14 @@ In your local repo, open `config/common.ini`. Here contains commonly adjusted va
 
 #### Sensor Node 
 
- - Node ID's naming scheme: **S-X**, with X being an int starting from 0.
+ - Node ID's naming scheme: **S-X**, with X being an integer starting from 0.
  - Change pin according to your board setup.
  - `timer` is in seconds.
  - `air_value` and `water_value` are to be adjusted after calibration.
 
 
 #### ESP-NOW to UART Hub 
- - Hub ID's naming scheme: **H-X**, with X being an int starting from 0.
+ - Hub ID's naming scheme: **H-X**, with X being an integer starting from 0.
  - `rx_hub_io` and `tx_hub_io` are to communicate with the other part of the gateway. They must not be GPIO pins associated with the USB port / UART0.
 
 #### UART to MQTT Hub 
@@ -56,12 +56,6 @@ In your local repo, open `config/common.ini`. Here contains commonly adjusted va
 pip install -r requirements.txt
 ```
 
- - Run the client (only after other components have been installed and initialized)
-
-```Bash
-python3 main.py
-```
-
 ### Configuration 
  - In your local repo, open `config.yaml`. It is similar to `common.ini`. Only name changes allowed here. 
  - Client ID's naming scheme: **C-X**, with X being an int starting from 0.
@@ -73,6 +67,13 @@ PORT=<your-broker-compatible-port>
 MQTT_USERNAME=<mqtt-broker-approved-usrname>
 MQTT_PASSWORD=<mqtt-broker-approved-password>
 ```
+
+ - Run the client (only after other components have been installed and initialized)
+
+```Bash
+python3 main.py
+```
+
 ## MQTT Broker (This will only cover Windows so far)
 
 ### Installation 
@@ -83,14 +84,13 @@ MQTT_PASSWORD=<mqtt-broker-approved-password>
 
  - Navigate to mosquitto installation directory. It is by default on Windows at: `C:\Program Files\mosquitto`.
  - Create your MQTT Credentials with `mosquitto_passwd` utility. This should be what you configured for all clients (Hub and Python client): [Docs](https://mosquitto.org/man/mosquitto_passwd-1.html) and [Guide](http://www.steves-internet-guide.com/mqtt-username-password-example/). 
- - Still in the installation directory, open `mosquitto.conf` as Admin. Paste this in, and adjust the password file and save it: 
+ - Still in the installation directory, open `mosquitto.conf` as Admin. Paste this in, adjust the password file and save it: 
 
 ```cfg
-listener 1883 # Insecure channel without TLS/SSL
+listener 1883
 protocol mqtt
-# Password setup. Use mosquitto_passwd.exe 
 allow_anonymous false
-password_file C:/Program Files/mosquitto/passwd # Change the password file name according to what you just created
+password_file C:/Program Files/mosquitto/passwd 
 ```
 
  - To run the broker, open the terminal as Admin and run:
